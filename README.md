@@ -80,3 +80,9 @@ The two automation blueprints install separately. Copy the [blueprint files](blu
 | Delayed measurements | Compare the time of the last valid reading with the reporting interval in the app. |
 
 For a software issue, include the integration version, the Home Assistant version and the steps to reproduce it. Keep API keys, account identifiers, addresses and tank names private. For account and hardware support, contact [Tankio](mailto:contact@tankio.be).
+
+## License and branding
+
+The integration code, documentation and automation blueprints are available under the [MIT License](LICENSE).
+
+Maxence Renglet reserves all rights to the Tankio name and logos, including the artwork in [brand](custom_components/tankio/brand). The MIT License excludes these brand assets and grants no trademark rights. The included icons may be displayed in Home Assistant and its catalog to identify this Tankio integration. For other branding requests, contact [Tankio](mailto:contact@tankio.be).
