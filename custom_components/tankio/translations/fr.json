@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tankio",
+        "description": "Dans Tankio, ouvrez Paramètres → Intégrations · Home Assistant et créez une clé.",
+        "data": {
+          "api_key": "Clé API privée"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Remplacer la clé Tankio",
+        "data": {
+          "api_key": "Nouvelle clé API"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connexion à Tankio impossible.",
+      "invalid_auth": "Clé inconnue ou révoquée.",
+      "rate_limited": "Trop de lectures. Réessayez dans une minute."
+    },
+    "abort": {
+      "already_configured": "Compte déjà configuré.",
+      "reauth_successful": "Clé mise à jour.",
+      "wrong_account": "Cette clé appartient à un autre compte."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Niveau"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "battery": {
+        "name": "Batterie estimée"
+      },
+      "status": {
+        "name": "État de la sonde"
+      },
+      "sample": {
+        "name": "Dernier relevé valide"
+      },
+      "diagnostic": {
+        "name": "Dernier diagnostic"
+      }
+    }
+  }
+}

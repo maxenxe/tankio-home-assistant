@@ -1,0 +1,55 @@
+blueprint:
+  name: Tankio · Overdue tank reading
+  description: >
+    Check the time of the last valid measurement every 15 minutes.
+    Choose a delay longer than the normal reporting interval.
+    A new valid reading clears the notice on the next check.
+  domain: automation
+  input:
+    sample:
+      name: Last valid reading
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: timestamp
+    delay_hours:
+      name: Maximum reading age
+      default: 24
+      selector:
+        number:
+          min: 1
+          max: 720
+          step: 1
+          mode: box
+          unit_of_measurement: h
+
+variables:
+  sample_entity: !input sample
+  hours: !input delay_hours
+  notice: "tankio_stale_{{ sample_entity | replace('.', '_') }}"
+
+triggers:
+  - trigger: time_pattern
+    minutes: "/15"
+
+conditions:
+  - condition: template
+    value_template: "{{ as_timestamp(states(sample_entity), none) is not none }}"
+
+actions:
+  - if:
+      - condition: template
+        value_template: >
+          {{ as_timestamp(now()) - as_timestamp(states(sample_entity)) > hours * 3600 }}
+    then:
+      - action: persistent_notification.create
+        data:
+          notification_id: "{{ notice }}"
+          title: "Overdue reading · {{ state_attr(sample_entity, 'friendly_name') or sample_entity }}"
+          message: "No new valid measurement for more than {{ hours }} hours. Check the Tankio app."
+    else:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: "{{ notice }}"
+mode: single

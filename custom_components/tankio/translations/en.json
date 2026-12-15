@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tankio",
+        "description": "In Tankio, open Settings → Home Assistant and create a private key.",
+        "data": {
+          "api_key": "Private API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Replace the Tankio key",
+        "data": {
+          "api_key": "New API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Tankio.",
+      "invalid_auth": "Unknown or revoked key.",
+      "rate_limited": "Too many requests. Retry in one minute."
+    },
+    "abort": {
+      "already_configured": "Account already configured.",
+      "reauth_successful": "Key updated.",
+      "wrong_account": "This key belongs to a different account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Level"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "battery": {
+        "name": "Estimated battery"
+      },
+      "status": {
+        "name": "Probe status"
+      },
+      "sample": {
+        "name": "Last valid reading"
+      },
+      "diagnostic": {
+        "name": "Last diagnostic"
+      }
+    }
+  }
+}

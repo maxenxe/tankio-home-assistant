@@ -1,0 +1,50 @@
+blueprint:
+  name: Tankio · Low water alert
+  description: >
+    Create a Home Assistant notification when the tank volume crosses below
+    the selected threshold. Choose a volume sensor displayed in litres (L).
+  domain: automation
+  input:
+    volume:
+      name: Tank volume in litres
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: volume_storage
+    threshold:
+      name: Notify below
+      default: 500
+      selector:
+        number:
+          min: 1
+          max: 1000000
+          step: 1
+          mode: box
+          unit_of_measurement: L
+
+variables:
+  volume_entity: !input volume
+  limit: !input threshold
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input volume
+    below: !input threshold
+
+conditions:
+  - condition: template
+    value_template: >
+      {{ state_attr(volume_entity, 'unit_of_measurement') == 'L'
+         and is_number(states(volume_entity))
+         and states(volume_entity) | float(0) < limit }}
+
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: "tankio_low_{{ volume_entity | replace('.', '_') }}"
+      title: "Low water · {{ state_attr(volume_entity, 'friendly_name') or volume_entity }}"
+      message: >
+        The latest reading is {{ states(volume_entity) }} L,
+        below your threshold of {{ limit }} L.
+mode: single

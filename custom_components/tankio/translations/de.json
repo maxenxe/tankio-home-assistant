@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tankio",
+        "description": "Öffnen Sie in Tankio die Einstellungen für Home Assistant und erstellen Sie einen privaten API-Schlüssel.",
+        "data": {
+          "api_key": "Privater API-Schlüssel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Tankio-Schlüssel ersetzen",
+        "data": {
+          "api_key": "Neuer API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Tankio fehlgeschlagen.",
+      "invalid_auth": "Unbekannter oder widerrufener Schlüssel.",
+      "rate_limited": "Zu viele Anfragen. Versuchen Sie es in einer Minute erneut."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Schlüssel aktualisiert.",
+      "wrong_account": "Dieser Schlüssel gehört zu einem anderen Konto."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Füllstand"
+      },
+      "volume": {
+        "name": "Volumen"
+      },
+      "battery": {
+        "name": "Geschätzter Batteriestand"
+      },
+      "status": {
+        "name": "Sondenstatus"
+      },
+      "sample": {
+        "name": "Letzte gültige Messung"
+      },
+      "diagnostic": {
+        "name": "Letzte Diagnose"
+      }
+    }
+  }
+}

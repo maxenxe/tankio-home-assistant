@@ -1,0 +1,20 @@
+{
+  "domain": "tankio",
+  "name": "Tankio",
+  "categories": [
+    "water"
+  ],
+  "codeowners": [
+    "@maxenxe"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "documentation": "https://tankio.be/en/blog/home-assistant-water-tank-level-sensor.html",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/maxenxe/tankio-home-assistant/issues",
+  "requirements": [],
+  "version": "0.1.1"
+}
