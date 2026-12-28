@@ -8,11 +8,17 @@ See how much rainwater is left in your tank and when it was last measured. This 
 
 ## Install
 
-### Custom repository
+### Install with HACS (recommended)
 
-[![Open the custom repository in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maxenxe&repository=tankio-home-assistant&category=integration)
+Tankio is listed in the [HACS](https://www.hacs.xyz/) default catalog. If you already have HACS, you can install Tankio directly.
 
-In the Home Assistant Marketplace or HACS, add `https://github.com/maxenxe/tankio-home-assistant` as a custom repository of type **Integration**. Download **Tankio** and restart Home Assistant.
+[![Open Tankio in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maxenxe&repository=tankio-home-assistant&category=integration)
+
+1. Open **HACS** in Home Assistant and search for **Tankio**, or use the button above.
+2. Select **Tankio** and click **Download**.
+3. Restart Home Assistant, then [connect your tanks](#connect-your-tanks).
+
+HACS also lets you install future updates.
 
 ### Manual installation
 
